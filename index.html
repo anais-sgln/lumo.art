@@ -3,6 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Galerie Lumo - Galerie d'art contemporain de luxe située au cœur de Paris. Découvrez notre collection exclusive d'œuvres modernes et sculptures.">
+    <meta name="keywords" content="galerie art, art contemporain, Paris, sculptures, peintures, exposition, luxe">
+    <meta name="author" content="Galerie Lumo">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lumo.art/">
+    <meta property="og:title" content="Galerie Lumo - Art Contemporain de Luxe à Paris">
+    <meta property="og:description" content="Découvrez notre collection exclusive d'œuvres contemporaines dans le cœur historique de Paris">
+    <meta property="og:image" content="assets/images/hero.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://lumo.art/">
+    <meta property="twitter:title" content="Galerie Lumo - Art Contemporain de Luxe à Paris">
+    <meta property="twitter:description" content="Découvrez notre collection exclusive d'œuvres contemporaines dans le cœur historique de Paris">
+    <meta property="twitter:image" content="assets/images/hero.png">
+    
     <title>Galerie Lumo - Art Contemporain de Luxe à Paris</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +29,7 @@
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="nav" id="navbar">
+    <nav class="nav" id="navbar" role="navigation" aria-label="Navigation principale">
         <div class="nav-container">
             <div class="logo">
                 <h1>GALERIE LUMO</h1>
@@ -23,11 +41,11 @@
                 <li><a href="#collections" class="nav-link">Collections</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
-            <div class="hamburger" id="hamburger">
+            <button class="hamburger" id="hamburger" aria-label="Menu de navigation" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
     </nav>
 
@@ -41,9 +59,9 @@
             <a href="#collections" class="btn-primary">Explorer la Collection</a>
         </div>
         <div class="hero-image-wrapper">
-            <img src="assets/images/a_propos.png" alt="Galerie Lumo Paris" class="hero-image">
+            <img src="assets/images/a_propos.png" alt="Intérieur élégant de la Galerie Lumo Paris" class="hero-image">
         </div>
-        <div class="scroll-indicator">
+        <div class="scroll-indicator" aria-hidden="true">
             <span>Scroll</span>
             <div class="scroll-line"></div>
         </div>
@@ -77,10 +95,10 @@
             </div>
             <div class="about-images">
                 <div class="about-image-main">
-                    <img src="assets/images/status1.png" alt="Sculpture contemporaine" class="img-main">
+                    <img src="assets/images/status1.png" alt="Sculpture contemporaine en marbre" class="img-main">
                 </div>
                 <div class="about-image-secondary">
-                    <img src="assets/images/status2.png" alt="Sculpture dorée" class="img-secondary">
+                    <img src="assets/images/status2.png" alt="Sculpture dorée moderne" class="img-secondary">
                 </div>
             </div>
         </div>
@@ -96,55 +114,55 @@
         
         <div class="gallery-grid">
             <!-- Main Gallery Space -->
-            <div class="gallery-item">
-                <img src="assets/images/hero.png" alt="Galerie d'art contemporain" class="gallery-image">
+            <article class="gallery-item">
+                <img src="assets/images/hero.png" alt="Vue de l'espace d'exposition de la Galerie d'art contemporain" class="gallery-image">
                 <div class="gallery-overlay">
                     <h3>Espace d'Exposition</h3>
                     <p>Notre galerie accueille des œuvres monumentales dans un cadre exceptionnel</p>
                 </div>
-            </div>
+            </article>
             
             <!-- Sculptures -->
-            <div class="gallery-item">
-                <img src="assets/images/status1.png" alt="Sculpture contemporaine" class="gallery-image">
+            <article class="gallery-item">
+                <img src="assets/images/status1.png" alt="Sculpture contemporaine Étreinte Éternelle en marbre" class="gallery-image">
                 <div class="gallery-overlay">
                     <h3>Étreinte Éternelle</h3>
                     <p>Sculpture en marbre, symbole d'harmonie</p>
                 </div>
-            </div>
+            </article>
             
-            <div class="gallery-item">
-                <img src="assets/images/status2.png" alt="Sculpture dorée" class="gallery-image">
+            <article class="gallery-item">
+                <img src="assets/images/status2.png" alt="Sculpture dorée Spirale Dorée en bronze poli" class="gallery-image">
                 <div class="gallery-overlay">
                     <h3>Spirale Dorée</h3>
                     <p>Bronze poli, mouvement perpétuel</p>
                 </div>
-            </div>
+            </article>
             
             <!-- Paintings Row 1 -->
-            <div class="gallery-item">
-                <img src="assets/images/tableau1.png" alt="Œuvre abstraite colorée" class="gallery-image">
+            <article class="gallery-item">
+                <img src="assets/images/tableau1.png" alt="Œuvre abstraite colorée - Abstraction Dynamique" class="gallery-image">
                 <div class="gallery-overlay">
                     <h3>Abstraction Dynamique</h3>
                     <p>Explosion de couleurs et d'émotions</p>
                 </div>
-            </div>
+            </article>
             
-            <div class="gallery-item">
-                <img src="assets/images/tableau2.png" alt="Portrait contemporain" class="gallery-image">
+            <article class="gallery-item">
+                <img src="assets/images/tableau2.png" alt="Portrait contemporain moderne" class="gallery-image">
                 <div class="gallery-overlay">
                     <h3>Portrait Moderne</h3>
                     <p>L'expression de l'âme à travers la couleur</p>
                 </div>
-            </div>
+            </article>
             
-            <div class="gallery-item">
-                <img src="assets/images/tableau3.png" alt="Paysage onirique" class="gallery-image">
+            <article class="gallery-item">
+                <img src="assets/images/tableau3.png" alt="Paysage onirique Forêt Enchantée" class="gallery-image">
                 <div class="gallery-overlay">
                     <h3>Forêt Enchantée</h3>
                     <p>Un voyage au cœur d'un monde de rêve et de couleurs</p>
                 </div>
-            </div>
+            </article>
         </div>
     </section>
 
@@ -167,20 +185,20 @@
                     </div>
                     <div class="contact-item">
                         <h4>Contact</h4>
-                        <p>Tél: +33 (0)1 42 56 78 90<br>Email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c6a5a9a8b2a7a5b286a1a7aaa3b4afa3aab3aba9e8a0b4">[email&#160;protected]</a></p>
+                        <p>Tél: <a href="tel:+33142567890">+33 (0)1 42 56 78 90</a><br>Email: <a href="mailto:contact@galerielumo.fr">contact@galerielumo.fr</a></p>
                     </div>
                 </div>
             </div>
             
             <div class="contact-form-wrapper">
-                <form class="contact-form">
+                <form class="contact-form" aria-label="Formulaire de contact">
                     <div class="form-group">
                         <label for="nom">Nom complet</label>
-                        <input type="text" id="nom" name="nom" required>
+                        <input type="text" id="nom" name="nom" required aria-required="true">
                     </div>
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required>
+                        <input type="email" id="email" name="email" required aria-required="true">
                     </div>
                     <div class="form-group">
                         <label for="telephone">Téléphone</label>
@@ -188,7 +206,7 @@
                     </div>
                     <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" required></textarea>
+                        <textarea id="message" name="message" rows="5" required aria-required="true"></textarea>
                     </div>
                     <button type="submit" class="btn-primary">Envoyer le Message</button>
                 </form>
@@ -216,20 +234,26 @@
                 <div class="footer-column">
                     <h4>Informations</h4>
                     <ul>
-                        <li><a href="#">Mentions Légales</a></li>
-                        <li><a href="#">Politique de Confidentialité</a></li>
-                        <li><a href="#">Conditions de Vente</a></li>
+                        <li><a href="#mentions-legales">Mentions Légales</a></li>
+                        <li><a href="#politique-confidentialite">Politique de Confidentialité</a></li>
+                        <li><a href="#conditions-vente">Conditions de Vente</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
                     <h4>Suivez-nous</h4>
                     <ul>
-                        <li><a href="#">Instagram</a></li>
-                        <li><a href="#">Facebook</a></li>
-                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="https://instagram.com/galerielumo" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                        <li><a href="https://facebook.com/galerielumo" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                        <li><a href="https://linkedin.com/company/galerielumo" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
                     </ul>
                 </div>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 G
+            <p>&copy; 2026 Galerie Lumo. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

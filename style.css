@@ -3,13 +3,13 @@
    =================================== */
 :root {
     --color-white: #FFFFFF;
-    --color-beige: #F8F8F8;
-    --color-gold: #4A4A4A;
-    --color-brown: #6A6A6A;
-    --color-green: #E5E5E5;
-    --color-green-dark: #1A1A1A;
-    --color-dark: #0A0A0A;
-    --color-gold-light: #B8B8B8;
+    --color-light-gray: #F8F8F8;
+    --color-dark-gray: #4A4A4A;
+    --color-medium-gray: #6A6A6A;
+    --color-border-gray: #E5E5E5;
+    --color-black: #1A1A1A;
+    --color-deep-black: #0A0A0A;
+    --color-accent-gray: #B8B8B8;
     --color-shadow: rgba(0, 0, 0, 0.1);
     
     --font-display: 'Cormorant Garamond', serif;
@@ -35,7 +35,7 @@ html {
 body {
     font-family: var(--font-body);
     background-color: var(--color-white);
-    color: var(--color-dark);
+    color: var(--color-deep-black);
     line-height: 1.7;
     overflow-x: hidden;
 }
@@ -85,14 +85,14 @@ a {
     font-size: 1.8rem;
     font-weight: 600;
     letter-spacing: 3px;
-    color: var(--color-dark);
+    color: var(--color-deep-black);
 }
 
 .logo-subtitle {
     font-family: var(--font-body);
     font-size: 0.75rem;
     letter-spacing: 2px;
-    color: var(--color-gold);
+    color: var(--color-dark-gray);
     text-transform: uppercase;
     display: block;
     margin-top: -5px;
@@ -109,7 +109,7 @@ a {
     font-weight: 400;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: var(--color-dark);
+    color: var(--color-deep-black);
     position: relative;
 }
 
@@ -120,11 +120,12 @@ a {
     left: 0;
     width: 0;
     height: 2px;
-    background: var(--color-green-dark);
+    background: var(--color-black);
     transition: var(--transition);
 }
 
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link.active::after {
     width: 100%;
 }
 
@@ -133,13 +134,28 @@ a {
     flex-direction: column;
     gap: 5px;
     cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0.5rem;
 }
 
 .hamburger span {
     width: 25px;
     height: 2px;
-    background: var(--color-dark);
+    background: var(--color-deep-black);
     transition: var(--transition);
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
 }
 
 /* ===================================
@@ -151,7 +167,7 @@ a {
     display: flex;
     align-items: center;
     overflow: hidden;
-    background: linear-gradient(135deg, var(--color-beige) 0%, var(--color-white) 100%);
+    background: linear-gradient(135deg, var(--color-light-gray) 0%, var(--color-white) 100%);
 }
 
 .hero-overlay {
@@ -180,7 +196,7 @@ a {
     font-size: 0.9rem;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--color-gold);
+    color: var(--color-dark-gray);
     margin-bottom: 1rem;
     animation: fadeInUp 1s ease-out 0.2s both;
 }
@@ -190,7 +206,7 @@ a {
     font-size: 5rem;
     font-weight: 400;
     line-height: 1.1;
-    color: var(--color-dark);
+    color: var(--color-deep-black);
     margin-bottom: 2rem;
     animation: fadeInUp 1s ease-out 0.4s both;
 }
@@ -198,7 +214,7 @@ a {
 .hero-description {
     font-size: 1.1rem;
     line-height: 1.8;
-    color: var(--color-brown);
+    color: var(--color-medium-gray);
     margin-bottom: 3rem;
     max-width: 500px;
     animation: fadeInUp 1s ease-out 0.6s both;
@@ -239,13 +255,13 @@ a {
     font-size: 0.75rem;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--color-brown);
+    color: var(--color-medium-gray);
 }
 
 .scroll-line {
     width: 1px;
     height: 60px;
-    background: var(--color-green-dark);
+    background: var(--color-black);
     animation: scrollAnimation 2s ease-in-out infinite;
 }
 
@@ -271,7 +287,7 @@ a {
     font-size: 0.85rem;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--color-gold);
+    color: var(--color-dark-gray);
     margin-bottom: 1rem;
 }
 
@@ -280,7 +296,7 @@ a {
     font-size: 3.5rem;
     font-weight: 400;
     line-height: 1.2;
-    color: var(--color-dark);
+    color: var(--color-deep-black);
     margin-bottom: 2.5rem;
 }
 
@@ -291,7 +307,7 @@ a {
 .about-text p {
     font-size: 1.05rem;
     line-height: 1.9;
-    color: var(--color-brown);
+    color: var(--color-medium-gray);
     margin-bottom: 1.5rem;
 }
 
@@ -300,7 +316,7 @@ a {
     grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
     padding-top: 2rem;
-    border-top: 2px solid var(--color-green-dark);
+    border-top: 2px solid var(--color-black);
 }
 
 .stat-item {
@@ -312,7 +328,7 @@ a {
     font-family: var(--font-display);
     font-size: 3rem;
     font-weight: 600;
-    color: var(--color-gold);
+    color: var(--color-dark-gray);
     margin-bottom: 0.5rem;
 }
 
@@ -320,7 +336,7 @@ a {
     display: block;
     font-size: 0.9rem;
     letter-spacing: 1px;
-    color: var(--color-brown);
+    color: var(--color-medium-gray);
 }
 
 .about-images {
@@ -370,7 +386,7 @@ a {
    =================================== */
 .collections {
     padding: 120px 3rem;
-    background: linear-gradient(to bottom, var(--color-white) 0%, var(--color-beige) 100%);
+    background: linear-gradient(to bottom, var(--color-white) 0%, var(--color-light-gray) 100%);
 }
 
 .collections-header {
@@ -382,7 +398,7 @@ a {
 .collections-intro {
     font-size: 1.1rem;
     line-height: 1.8;
-    color: var(--color-brown);
+    color: var(--color-medium-gray);
     margin-top: 1.5rem;
 }
 
@@ -398,17 +414,15 @@ a {
     position: relative;
     overflow: hidden;
     border-radius: 12px;
-    height: 450px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     cursor: pointer;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    height: 450px;
     transition: var(--transition);
-    border: 3px solid transparent;
 }
 
 .gallery-item:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 60px rgba(26, 26, 26, 0.25);
-    border-color: var(--color-green-dark);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    transform: translateY(-5px);
 }
 
 .gallery-image {
@@ -422,9 +436,9 @@ a {
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 100%;
-    padding: 2.5rem;
-    background: linear-gradient(to top, var(--color-green-dark) 0%, transparent 100%);
+    right: 0;
+    padding: 2rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 50%, transparent 100%);
     transform: translateY(100%);
     transition: var(--transition);
 }
@@ -437,7 +451,7 @@ a {
 }
 
 .gallery-overlay p {
-    color: var(--color-gold-light);
+    color: var(--color-accent-gray);
     font-size: 1rem;
 }
 
@@ -468,7 +482,7 @@ a {
 .contact-description {
     font-size: 1.05rem;
     line-height: 1.9;
-    color: var(--color-brown);
+    color: var(--color-medium-gray);
     margin-bottom: 3rem;
 }
 
@@ -481,17 +495,26 @@ a {
 .contact-item h4 {
     font-family: var(--font-display);
     font-size: 1.3rem;
-    color: var(--color-gold);
+    color: var(--color-dark-gray);
     margin-bottom: 0.8rem;
 }
 
 .contact-item p {
-    color: var(--color-brown);
+    color: var(--color-medium-gray);
     line-height: 1.8;
 }
 
+.contact-item a {
+    color: var(--color-medium-gray);
+    transition: var(--transition);
+}
+
+.contact-item a:hover {
+    color: var(--color-black);
+}
+
 .contact-form-wrapper {
-    background: var(--color-beige);
+    background: var(--color-light-gray);
     padding: 3rem;
     border-radius: 8px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
@@ -512,7 +535,7 @@ a {
     font-size: 0.9rem;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: var(--color-brown);
+    color: var(--color-medium-gray);
     margin-bottom: 0.5rem;
 }
 
@@ -524,14 +547,14 @@ a {
     border-radius: 4px;
     font-family: var(--font-body);
     font-size: 1rem;
-    color: var(--color-dark);
+    color: var(--color-deep-black);
     transition: var(--transition);
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: var(--color-green-dark);
+    border-color: var(--color-black);
     box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.15);
 }
 
@@ -546,7 +569,7 @@ a {
 .btn-primary {
     display: inline-block;
     padding: 1rem 2.5rem;
-    background: var(--color-gold);
+    background: var(--color-dark-gray);
     color: var(--color-white);
     font-family: var(--font-body);
     font-size: 0.9rem;
@@ -561,7 +584,7 @@ a {
 }
 
 .btn-primary:hover {
-    background: var(--color-green-dark);
+    background: var(--color-black);
     transform: translateY(-2px);
     box-shadow: 0 8px 25px rgba(26, 26, 26, 0.4);
 }
@@ -570,8 +593,8 @@ a {
    Footer
    =================================== */
 .footer {
-    background: var(--color-green-dark);
-    color: var(--color-beige);
+    background: var(--color-black);
+    color: var(--color-light-gray);
     padding: 4rem 3rem 2rem;
 }
 
@@ -589,12 +612,12 @@ a {
     font-family: var(--font-display);
     font-size: 1.8rem;
     letter-spacing: 3px;
-    color: var(--color-gold);
+    color: var(--color-dark-gray);
     margin-bottom: 1rem;
 }
 
 .footer-brand p {
-    color: var(--color-beige);
+    color: var(--color-light-gray);
     opacity: 0.8;
 }
 
@@ -607,7 +630,7 @@ a {
 .footer-column h4 {
     font-family: var(--font-display);
     font-size: 1.2rem;
-    color: var(--color-gold);
+    color: var(--color-dark-gray);
     margin-bottom: 1.5rem;
 }
 
@@ -620,14 +643,14 @@ a {
 }
 
 .footer-column ul li a {
-    color: var(--color-beige);
+    color: var(--color-light-gray);
     opacity: 0.8;
     transition: var(--transition);
 }
 
 .footer-column ul li a:hover {
     opacity: 1;
-    color: var(--color-gold);
+    color: var(--color-dark-gray);
     padding-left: 5px;
 }
 
@@ -639,7 +662,7 @@ a {
 }
 
 .footer-bottom p {
-    color: var(--color-beige);
+    color: var(--color-light-gray);
     opacity: 0.6;
     font-size: 0.9rem;
 }
@@ -737,6 +760,7 @@ a {
         padding: 2rem;
         box-shadow: 0 4px 20px var(--color-shadow);
         transition: var(--transition);
+        gap: 1rem;
     }
     
     .nav-menu.active {
@@ -758,12 +782,20 @@ a {
         text-align: center;
         margin-bottom: 3rem;
     }
+
+    .hero-description {
+        max-width: 100%;
+    }
     
     .hero-image-wrapper {
         position: relative;
         width: 100%;
         height: 400px;
         transform: none;
+    }
+
+    .hero-image {
+        border-radius: 12px;
     }
     
     .hero-title {
@@ -799,6 +831,11 @@ a {
     .footer-links {
         grid-template-columns: 1fr;
     }
+
+    .scroll-indicator {
+        left: 50%;
+        transform: translateX(-50%);
+    }
 }
 
 @media (max-width: 576px) {
@@ -828,4 +865,21 @@ a {
     .contact-form-wrapper {
         padding: 2rem;
     }
+
+    .about-container,
+    .contact-container {
+        gap: 3rem;
+    }
+
+    .collections-header {
+        margin-bottom: 3rem;
+    }
+}
+
+/* ===================================
+   Utility Classes
+   =================================== */
+.loaded {
+    opacity: 1;
+    transition: opacity 0.5s ease;
 }

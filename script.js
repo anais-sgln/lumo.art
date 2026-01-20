@@ -17,8 +17,14 @@ window.addEventListener('scroll', () => {
 // Mobile Menu Toggle
 // ===================================
 hamburger.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
+    const isActive = navMenu.classList.toggle('active');
     hamburger.classList.toggle('active');
+    
+    // Update ARIA attribute
+    hamburger.setAttribute('aria-expanded', isActive);
+    
+    // Prevent body scroll when menu is open
+    document.body.style.overflow = isActive ? 'hidden' : '';
 });
 
 // Close mobile menu when clicking on a link
@@ -27,7 +33,19 @@ navLinks.forEach(link => {
     link.addEventListener('click', () => {
         navMenu.classList.remove('active');
         hamburger.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
     });
+});
+
+// Close menu when clicking outside
+document.addEventListener('click', (e) => {
+    if (!navMenu.contains(e.target) && !hamburger.contains(e.target) && navMenu.classList.contains('active')) {
+        navMenu.classList.remove('active');
+        hamburger.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    }
 });
 
 // ===================================
@@ -78,22 +96,69 @@ sections.forEach(section => {
 // ===================================
 const contactForm = document.querySelector('.contact-form');
 
-contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
+if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = new FormData(contactForm);
+        const data = Object.fromEntries(formData);
+        
+        // Validate form
+        if (!data.nom || !data.email || !data.message) {
+            alert('Veuillez remplir tous les champs obligatoires.');
+            return;
+        }
+        
+        // Here you would typically send the data to a server
+        console.log('Form data:', data);
+        
+        // Show success message
+        showSuccessMessage();
+        
+        // Reset form
+        contactForm.reset();
+    });
+}
+
+function showSuccessMessage() {
+    const successMessage = document.createElement('div');
+    successMessage.className = 'success-message';
+    successMessage.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: #1A1A1A;
+        color: white;
+        padding: 1.5rem 2rem;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        z-index: 10000;
+        animation: slideIn 0.3s ease;
+    `;
+    successMessage.textContent = 'Merci pour votre message ! Nous vous contacterons bientôt.';
     
-    // Get form data
-    const formData = new FormData(contactForm);
-    const data = Object.fromEntries(formData);
+    document.body.appendChild(successMessage);
     
-    // Here you would typically send the data to a server
-    console.log('Form data:', data);
-    
-    // Show success message (you can customize this)
-    alert('Merci pour votre message ! Nous vous contacterons bientôt.');
-    
-    // Reset form
-    contactForm.reset();
-});
+    setTimeout(() => {
+        successMessage.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => successMessage.remove(), 300);
+    }, 3000);
+}
+
+// Add animations to head
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from { transform: translateX(400px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(400px); opacity: 0; }
+    }
+`;
+document.head.appendChild(style);
 
 // ===================================
 // Gallery Item Hover Effects
@@ -117,8 +182,8 @@ window.addEventListener('scroll', () => {
     const scrolled = window.pageYOffset;
     const heroImage = document.querySelector('.hero-image-wrapper');
     
-    if (heroImage && scrolled < window.innerHeight) {
-        heroImage.style.transform = `translateY(${scrolled * 0.3}px) translateY(-50%)`;
+    if (heroImage && scrolled < window.innerHeight && window.innerWidth > 968) {
+        heroImage.style.transform = `translateY(${scrolled * 0.3 - 50}%)`;
     }
 });
 
@@ -159,6 +224,8 @@ const imageObserver = new IntersectionObserver((entries, observer) => {
             observer.unobserve(img);
         }
     });
+}, {
+    rootMargin: '50px'
 });
 
 images.forEach(img => {
@@ -175,7 +242,9 @@ const animateStats = () => {
     if (statsAnimated) return;
     
     statsNumbers.forEach(stat => {
-        const target = parseInt(stat.textContent);
+        const text = stat.textContent;
+        const hasPlus = text.includes('+');
+        const target = parseInt(text.replace('+', ''));
         const duration = 2000;
         const increment = target / (duration / 16);
         let current = 0;
@@ -183,10 +252,10 @@ const animateStats = () => {
         const updateCounter = () => {
             current += increment;
             if (current < target) {
-                stat.textContent = Math.floor(current) + (stat.textContent.includes('+') ? '+' : '');
+                stat.textContent = Math.floor(current) + (hasPlus ? '+' : '');
                 requestAnimationFrame(updateCounter);
             } else {
-                stat.textContent = target + (stat.textContent.includes('+') ? '+' : '');
+                stat.textContent = target + (hasPlus ? '+' : '');
             }
         };
         
@@ -219,3 +288,42 @@ window.addEventListener('load', () => {
         document.body.style.opacity = '1';
     }, 100);
 });
+
+// ===================================
+// Keyboard Navigation Support
+// ===================================
+document.addEventListener('keydown', (e) => {
+    // Close mobile menu with Escape key
+    if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+        navMenu.classList.remove('active');
+        hamburger.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    }
+});
+
+// ===================================
+// Performance: Debounce Scroll Events
+// ===================================
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Apply debouncing to scroll-heavy functions
+const debouncedUpdateActiveLink = debounce(updateActiveLink, 100);
+window.removeEventListener('scroll', updateActiveLink);
+window.addEventListener('scroll', debouncedUpdateActiveLink);
+
+// ===================================
+// Console Message
+// ===================================
+console.log('%c✨ Galerie Lumo ✨', 'font-size: 20px; font-weight: bold; color: #4A4A4A;');
+console.log('%cDéveloppé avec passion pour l\'art contemporain', 'font-size: 12px; color: #6A6A6A;');
